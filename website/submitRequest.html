@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit Request</title>
+
+    <link rel="stylesheet" href="NotoSans.css"></link>
+    <link rel="stylesheet" href="index.css"></link>
+</head>
+<body>
+
+    <div class="center" style="margin-bottom: 0px;;">
+        <h1>Submit Request</h1>
+    </div>
+
+    <div class="center" style="margin-bottom: 45px; text-decoration: underline; ">
+        <button type="button" onclick="onFail()" style="background: none; border: none; color: inherit; font-size: 17px; cursor: pointer;">Go Back</button>
+    </div>
+
+    <div class="center" style="margin-bottom: 25px;">
+        <div class="movieCard" style="width: 190px">
+            <img src="./images/noImage.svg" class="movieCardImage" id="movieImage">
+            <h2 id="movieTitle">TITLE</h2>
+            <h3 id="movieYear">1980</h3>
+        </div>
+    </div>
+
+    <div class="center" style="margin-bottom: 45px;">
+        <form id="requestForm" method="POST">
+            <input type="hidden" id="movieTitleForm" name="title">
+            <input type="hidden" id="movieYearForm" name="year">
+            <input type="hidden" id="movieTMDB_Id" name="tmdbId">
+            <input type="hidden" id="movieImageUrl" name="imageUrl">
+
+            
+            <label for="name"><h2>Name: </h2></label>
+            <div class="searchBarHolder center">
+                <input class="searchBar" placeholder="John Doe" name="name" id="nameInput">
+            </div>
+            <br><br>
+
+            <input type="submit" value="Submit Request" id="submitRequest">
+        </form>
+    </div>
+
+    <script src="apiUrl.js"></script>
+    <script src="submitRequest.js"></script>
+</body>
+</html>

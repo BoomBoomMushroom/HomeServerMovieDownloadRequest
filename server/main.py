@@ -60,7 +60,7 @@ def searchTMDB():
 
     return data
 
-@app.route("/request", methods="POST")
+@app.route("/request", methods=["POST"])
 def requestMovie():
     data = request.form
     name: str = data["name"]
@@ -71,6 +71,10 @@ def requestMovie():
     
     message: str = f"**{name}** is requesting *{movieTitle}* ({movieYear}) [[tmdb={tmdbId}]]({imageUrl})"
     sendWebhookMessage(onRequestWebhook, message)
+    
+    successHtml = ""
+    with open("./success.html", "r") as f: successHtml = f.read()
+    return successHtml
 
 if __name__ == '__main__':
     app.run(host="0.0.0.0", port=5003)

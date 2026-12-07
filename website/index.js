@@ -1,9 +1,3 @@
-const DEV_API_URL = "http://127.0.0.1:5003"
-const PROD_API_URL = "?"
-// use dev api url if hostname is 127.0.0.1 or localhost
-let API_URL = (["127.0.0.1", "localhost"].indexOf(window.location.hostname) == -1) ? PROD_API_URL : DEV_API_URL
-
-
 const searchBar = document.getElementById("searchBar")
 const searchResultsContainer = document.getElementById("searchResultsContainer")
 
@@ -50,20 +44,23 @@ function preformSearch(){
 
 function loadMovieImage(data){
     let imageUrl = data["image"]
-    if(imageUrl == ""){ imageUrl = "https://www.themoviedb.org/assets/v4/glyphicons/basic/glyphicons-basic-38-picture-grey-c2ebdbb057f2a7614185931650f8cee23fa137b93812ccb132b9df511df1cfac.svg" }
+    if(imageUrl == ""){ imageUrl = "./images/noImage.svg" }
 
-    let mainDiv = document.createElement("div")
+    let mainDiv = document.createElement("a")
     mainDiv.classList.add("movieCard")
 
     let imageEle = document.createElement("img")
     imageEle.src = imageUrl
+    imageEle.classList.add("movieCardImage")
     
     let titleEle = document.createElement("p")
     titleEle.innerText = data["title"]
 
     let yearEle = document.createElement("p")
     yearEle.innerText = data["releaseDate"].split("-")[0]
-    
+
+    mainDiv.href = `./submitRequest.html?title=${titleEle.innerText}&year=${yearEle.innerText}&id=${data['tmdbId']}&image=${imageEle.src}`
+
     mainDiv.appendChild(imageEle)
     mainDiv.appendChild(titleEle)
     mainDiv.appendChild(yearEle)
@@ -89,7 +86,11 @@ function removeSearchResults(){
 function onPageLoad(){
     let params = new URLSearchParams(window.location.search)
     query = params.get("query")
+    if(query == null){ query = ""; }
     searchBar.value = query
-    preformSearch()
+
+    searchBar.dispatchEvent( new Event("input") )
 }
+
 onPageLoad()
+
