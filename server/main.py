@@ -6,12 +6,12 @@ import json
 
 onRequestWebhook = ""
 with open("./newRequestWebhook.txt", "r") as f:
-    onRequestWebhook = f.read()
+    onRequestWebhook = f.read().strip()
 
 
 tmdbApiKey = ""
 with open("./tmdbAPIKey.txt", "r") as f:
-    tmdbApiKey = f.read()
+    tmdbApiKey = f.read().strip()
 
 def sendWebhookMessage(webhookUrl, message):
     if webhookUrl == None: return
