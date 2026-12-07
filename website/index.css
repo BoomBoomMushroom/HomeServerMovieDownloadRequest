@@ -1,0 +1,119 @@
+
+html{
+    --searchBgColor: rgb(59, 59, 59);
+    --headerBgColor: #202020;
+    --backgroundBgColor: #101010;
+}
+
+body{
+    background-color: var(--backgroundBgColor);
+    color: white;
+    font-family: Noto Sans, Noto Sans HK, Noto Sans JP, Noto Sans KR, Noto Sans SC, Noto Sans TC, sans-serif;
+}
+
+.center{
+    display: flex;
+    justify-content: center;
+}
+
+.searchBarHolder{
+    display: flex;
+    width: 100%;
+    margin: 0px;
+}
+
+.searchIcon{
+    margin-bottom:.1em;
+    margin-right:.25em;
+
+    align-self:flex-end;
+    font-size: 2em !important;
+    color: #aaa;
+}
+
+.searchBar{
+    background-color: var(--searchBgColor);
+    border: .16em solid var(--searchBgColor);
+    border-radius: .2em;
+    color: white;
+    font-size: 110%;
+
+    width: 850px;
+    height: 22px;
+    padding-top: 6.55px;
+    padding-bottom: 6.55px;
+    padding-left: 4.1px;
+    padding-right: 4.1px;
+}
+
+#searchResultsContainer{
+    display: flex;
+    flex-wrap: wrap;
+}
+#searchResultsContainer>h2{
+    flex: 0 0 100%;
+}
+
+.movieCard{
+    background-color: var(--headerBgColor);
+    margin: 10px;
+    padding: 5px;
+    
+    border-radius: 0.2em;
+    
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.movieCard>img{
+    /* max-height: 280px; */
+    height: 280px;
+    aspect-ratio: 2/3;
+}
+
+.movieCard>p{
+    margin-top: 10px;
+    margin-bottom: 0px;
+}
+
+/* Make the year text a light grey */
+.movieCard>p:nth-child(3){
+    color: #aaa;
+}
+
+
+
+
+@font-face {
+  font-display:block;
+  font-family:Material Icons;
+  font-style:normal;
+  font-weight:400;
+  src:url(MaterialIconsFont/MaterialIcons-Regular.af9a28e7f261a412f581.eot);
+  src:local("☺"),
+  url(MaterialIconsFont/MaterialIcons-Regular.2d8017489da689caedc1.woff2) format("woff2"),
+  url(MaterialIconsFont/MaterialIcons-Regular.08cefa1bc6566a650da7.woff) format("woff"),
+  url(MaterialIconsFont/MaterialIcons-Regular.698bd8550d863c20a3e1.ttf) format("truetype")
+}
+.material-icons {
+  display:inline-block;
+  font-family:Material Icons;
+  font-size:24px;
+  font-style:normal;
+  font-weight:400;
+  letter-spacing:normal;
+  line-height:1;
+  text-transform:none;
+  word-wrap:normal;
+  direction:inherit;
+  white-space:nowrap;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  -moz-osx-font-smoothing:grayscale;
+  -webkit-font-feature-settings:"liga";
+  font-feature-settings:"liga"
+}
+.material-icons.search:before{
+    content: "";
+}
